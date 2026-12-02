@@ -37,6 +37,15 @@ ICONS = {
     'grid': '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     'flame': '<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>',
     'import': '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+    'rocket': '<path d="M5 15c-1.5 1.3-2 4-2 6 2 0 4.7-.5 6-2M9 18l-3-3c1-4 4.5-9.5 12-12 0 0 .5 6.5-9 15z"/><circle cx="15" cy="9" r="1.6"/>',
+    'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+    'scope': '<path d="m4 14 12-6 2 4-12 6zM16 8l3-1.5 2 4-3 1.5M10 17l-2 4M12 16l2 5"/>',
+    'book': '<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13M9 8h6"/>',
+    'users': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.8 2.6 3 5.2"/>',
+    'lang': '<path d="M4 5h9M8.5 3v2c0 4-2.2 7.5-5 9M6 9c1 2.3 3 4 5.5 5M13 21l4-10 4 10M14.5 17.5h5"/>',
+    'sound': '<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+    'spark': '<path d="M12 3c.5 4.5 2 6.5 6.5 7-4.5.5-6 2.5-6.5 7-.5-4.5-2-6.5-6.5-7C10 9.5 11.5 7.5 12 3zM19 15c.2 1.8.8 2.6 2.5 2.8-1.7.2-2.3 1-2.5 2.7-.2-1.7-.8-2.5-2.5-2.7 1.7-.2 2.3-1 2.5-2.8z"/>',
+    'github': '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
 }
 
 
@@ -77,7 +86,203 @@ PROJECTS = [
             ('import', 'Import i Apple Health', 'Przenieś historię z Hevy lub Strong, zapisuj treningi i wagę w Zdrowiu.'),
         ],
     },
+    {
+        # Gra webowa: bez polityki i podstrony kontaktu, podstrona po polsku i angielsku (ROCKTASTIC niżej)
+        'slug': 'rocktastic',
+        'name': 'Rocktastic',
+        'icon': 'assets/rocktastic-icon.png',
+        'platform': 'Web · gra przeglądarkowa',
+        'status': ('Online', 'ok'),
+        'short': 'Codzienna gra geograficzna: leć rakietą z Księżyca na Ziemię, odpowiadając na 6 pytań '
+                 'na globusie bez nazw. Każde pytanie ma wiele poprawnych krajów – im rzadszy poprawny '
+                 'wybór, tym więcej paliwa.',
+        'tags': ['Next.js', 'TypeScript', 'Supabase', 'MapLibre GL', 'Claude'],
+        'url': 'https://odlot-rocktastic.vercel.app',
+        'repo': 'https://github.com/bialasssek/odlot_rocktastic',
+        'policy': False,
+    },
 ]
+
+# ---------------------------------------------------------------- Rocktastic (PL + EN)
+# Kolory poziomów rzadkości – te same co w grze (app/lib/rarity.ts)
+RT_TIERS = [('#cdd5e4', 1), ('#2ce6c5', 2), ('#59d5fb', 3), ('#ffc857', 4), ('#ff8a3d', 5)]
+
+ROCKTASTIC = {
+    'pl': {
+        'path': 'rocktastic/index.html',
+        'title': 'Rocktastic – codzienna gra geograficzna – Marcel Białas',
+        'platform': 'Web · gra przeglądarkowa',
+        'status': 'Online',
+        'daily': 'Nowe pytania codziennie',
+        'updated': 'Aktualizacja: 2.12.2026',
+        'play': 'Zagraj teraz',
+        'code': 'Kod źródłowy',
+        'tabs': [('Opis projektu', 'opis'), ('Jak to działa', 'jak-to-dziala'), ('Technologie', 'technologie')],
+        'about_h': 'O grze',
+        'about': [
+            'Rocktastic to codzienna gra geograficzna w duchu Wordle, z jednym twistem: każde pytanie '
+            '(„Kliknij kraj, przez który płynie Dunaj”) ma 5–15 poprawnych odpowiedzi, a nagradzany jest '
+            'wybór, na który nikt inny nie wpadł. Paliwo rakiety zależy od rzadkości poprawnej odpowiedzi. '
+            'Jest pięć poziomów, od Zwykłego do ROCKTASTIC, liczonych na żywo z odpowiedzi wszystkich graczy. '
+            'Zbierz w 6 pytaniach dość paliwa, by wylądować na Ziemi; ocena lądowania zależy od sumy.',
+            'Gracze wskazują kraje na globusie 3D bez żadnych napisów. W razie potrzeby można kupić '
+            '„teleskopy”: teren, nazwy państw albo „zaćmienie Ziemi”, które zaciemnia globus poza kręgiem '
+            'z poprawną odpowiedzią. Druga edycja, Europa, to płaska mapa 2D z pytaniami o stolice. '
+            'Pamiętnik Astronauty wygląda jak notatnik z otwieraną okładką 3D. Pokazuje ostatnie 5 dni '
+            '(wszystkie do zagrania), punktację każdej odpowiedzi według poziomów oraz odznaki brązowe, '
+            'srebrne i złote. Pojedynki na żywo pozwalają zagrać ze znajomymi 5 rund przez kod zaproszenia, '
+            'z zegarem jak w GeoGuessrze.',
+            'Nowe pytania co noc o 23:59 pisze zaplanowany agent Claude w chmurze. Bierze losowe wskazówki '
+            'z bazy TriviaQA, z motywu każdej tworzy nowe pytanie z zestawem krajów (po polsku i angielsku) '
+            'i układa odpowiedzi od oczywistych do zaskakujących. Skrypt walidujący sprawdza każde pytanie '
+            'przed publikacją.',
+        ],
+        'features': [
+            ('rocket', 'Codzienna misja', '6 pytań, każde z wieloma poprawnymi krajami. Punktacja za rzadkość w 5 poziomach, liczona na żywo z odpowiedzi wszystkich graczy.'),
+            ('globe', 'Globus i mapa', 'Globus 3D w edycji Świat i płaska mapa 2D w edycji Europa, z pytaniami o stolice.'),
+            ('scope', 'Teleskopy', 'Podpowiedzi: teren, nazwy państw albo krąg „zaćmienia Ziemi” liczony na serwerze, bez zdradzania odpowiedzi.'),
+            ('book', 'Pamiętnik Astronauty', 'Otwierana okładka 3D, ostatnie 5 dni do zagrania, punktacja według poziomów i odznaki.'),
+            ('users', 'Pojedynki na żywo', 'Kod zaproszenia, tymczasowe pseudonimy i zegar jak w GeoGuessrze – bez serwera gry.'),
+            ('lang', 'Dwa języki', 'Polski i angielski, z przełącznikiem języka i przetłumaczonymi nazwami na mapie.'),
+            ('sound', 'Dźwięk z kodu', 'Delikatne dźwięki syntezowane przez Web Audio API, bez plików audio.'),
+            ('spark', 'Pytania od AI', 'Zaplanowany agent Claude + wskazówki z TriviaQA + automatyczna walidacja.'),
+        ],
+        'how_h': 'Jak to działa',
+        'how': [
+            'Rzadkość liczy PostgreSQL: udział każdego kraju we wszystkich wyborach graczy, łączony '
+            'z szacowanym udziałem startowym, dopóki nie spłyną prawdziwe dane. Każde pytanie ma gwarantowaną '
+            'co najmniej jedną odpowiedź ROCKTASTIC (+5).',
+            'Podpowiedź „zaćmienie Ziemi” powstaje w bazie danych: deterministyczny, przesunięty krąg wokół '
+            'losowego, nieoczywistego poprawnego kraju. Do przeglądarki trafia tylko środek i promień.',
+            'Pojedynek nie ma serwera gry. Rundy prowadzi przeglądarka twórcy pokoju przez kanał Realtime, '
+            'a odpowiedzi ocenia funkcja bazy danych tylko do odczytu, która niczego nie zapisuje.',
+        ],
+        'stack_h': 'Technologie',
+        'stack': [
+            ('Frontend', 'Next.js 16 (App Router, trasy <code>/en</code> i <code>/pl</code>), React 19, TypeScript, Tailwind CSS 4'),
+            ('Mapy', 'MapLibre GL (rzut globusa i Mercatora), dane Natural Earth przygotowane w mapshaperze'),
+            ('Backend', 'Supabase (PostgreSQL). Cała logika gry działa w funkcjach bazy, a tabele chroni Row Level '
+                        'Security, więc przeglądarka nie widzi poprawnych odpowiedzi przed udzieleniem własnej.'),
+            ('Multiplayer', 'Supabase Realtime (kanały broadcast i presence)'),
+            ('Treści', 'Zaplanowany agent Claude w chmurze, zbiór TriviaQA (Hugging Face), skrypt walidujący i publikujący w Node.js'),
+            ('Dźwięk', 'Web Audio API – wszystkie dźwięki generowane w kodzie'),
+            ('Hosting', 'Vercel + Supabase, w całości na darmowych planach'),
+        ],
+        'all_tags': ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Realtime',
+                     'MapLibre GL', 'Web Audio API', 'i18n', 'pipeline AI', 'game design'],
+        'links_h': 'Linki do projektu',
+        'link_play': 'Zagraj w Rocktastic',
+        'link_repo': 'Kod na GitHubie',
+        'link_contact': 'Napisz do mnie',
+        'contact_href': 'index.html#kontakt',
+        'facts_h': 'Informacje',
+        'facts': [('Status', 'online'), ('Platforma', 'przeglądarka'), ('Edycje', 'Świat, Europa'),
+                  ('Języki', 'polski, angielski'), ('Cena', 'darmowa'), ('Pierwotna nazwa', 'Odlot')],
+        'ask': 'Zadaj pytanie',
+        'showcase_label': 'Rocktastic: przykładowe pytanie i poziomy rzadkości odpowiedzi',
+        'tagline': 'Z Księżyca na Ziemię w 6 pytaniach. Im rzadsza poprawna odpowiedź, tym więcej paliwa.',
+        'q_no': 'Pytanie 2 / 6',
+        'question': 'Kliknij kraj, przez który płynie Dunaj',
+        'answers': [('Niemcy', 'Zwykły'), ('Austria', 'Niezwykły'), ('Serbia', 'Rzadki'),
+                    ('Chorwacja', 'Imponujący'), ('Bułgaria', 'ROCKTASTIC')],
+        'fuel': 'paliwa',
+    },
+    'en': {
+        'path': 'rocktastic/en/index.html',
+        'title': 'Rocktastic – a daily geography game – Marcel Białas',
+        'platform': 'Web · browser game',
+        'status': 'Live',
+        'daily': 'New questions every day',
+        'updated': 'Updated: Dec 2, 2026',
+        'play': 'Play now',
+        'code': 'Source code',
+        'tabs': [('Overview', 'overview'), ('How it works', 'how-it-works'), ('Built with', 'built-with')],
+        'about_h': 'About the game',
+        'about': [
+            'Rocktastic is a daily geography game in the spirit of Wordle, with a twist: every question '
+            '(“Click a country the Danube flows through”) has 5–15 correct answers, and you’re rewarded for '
+            'picking the one nobody else thinks of. Your rocket’s fuel depends on how rare your correct answer '
+            'was. There are five tiers, from Common to ROCKTASTIC, calculated live from all players’ answers. '
+            'Collect enough fuel over 6 questions to land on Earth; the landing grade depends on your total.',
+            'Players point at countries on a 3D globe without any labels. Paid “telescopes” help when stuck: '
+            'terrain, country names, or an “Earth eclipse” that darkens the globe except a circle containing '
+            'a correct answer. A second edition, Europe, uses a flat 2D map and adds capital-city questions. '
+            'The Astronaut’s Log is a notebook-style diary with an opening 3D cover. It keeps the last 5 days '
+            '(all replayable), tier breakdowns of every answer, and bronze/silver/gold badges. Live duels let '
+            'friends play 5 rounds in real time with an invite code and a GeoGuessr-style clock that speeds up '
+            'once someone answers.',
+            'New questions are written every night at 23:59 by a scheduled Claude cloud agent. It takes random '
+            'trivia clues from the TriviaQA dataset, turns each clue’s theme into a new country-set question in '
+            'English and Polish, and orders the answers from obvious to obscure. A validation script then '
+            'checks every question before it’s published.',
+        ],
+        'features': [
+            ('rocket', 'Daily mission', '6 questions with many correct countries each. Rarity-based scoring in 5 tiers, live from all players.'),
+            ('globe', 'Globe and map', '3D globe for the World edition and a flat 2D map for Europe, with capital-city questions.'),
+            ('scope', 'Telescopes', 'Hints: terrain, country names, or an Earth-eclipse circle computed server-side without revealing the answer.'),
+            ('book', 'Astronaut’s Log', '3D opening cover, 5 days back (replayable), tier breakdowns and badges.'),
+            ('users', 'Live duels', 'Invite code, temporary nicknames and a GeoGuessr-style timer – with no game server.'),
+            ('lang', 'Two languages', 'English and Polish, with a language switch and localized map labels.'),
+            ('sound', 'Synthesized sound', 'Soft sound design built with the Web Audio API, no audio files.'),
+            ('spark', 'AI question pipeline', 'Scheduled Claude agent + TriviaQA seeds + automatic validation.'),
+        ],
+        'how_h': 'How it works',
+        'how': [
+            'Rarity is computed in PostgreSQL: each country’s share of all players’ picks, blended with an '
+            'estimated starting share until real data arrives. Every question is guaranteed at least one '
+            'ROCKTASTIC (+5) answer.',
+            'The “Earth eclipse” hint is computed in the database: a deterministic, offset circle around a '
+            'random non-obvious correct country. Only the centre and radius are sent to the browser.',
+            'The duel has no game server. The room creator’s browser runs the rounds over a Realtime channel, '
+            'and answers are scored by a read-only database function that saves nothing.',
+        ],
+        'stack_h': 'Built with',
+        'stack': [
+            ('Frontend', 'Next.js 16 (App Router, <code>/en</code> and <code>/pl</code> routes), React 19, TypeScript, Tailwind CSS 4'),
+            ('Maps', 'MapLibre GL (globe and Mercator projections) with Natural Earth data, preprocessed with mapshaper'),
+            ('Backend', 'Supabase (PostgreSQL). All game logic is in database functions, and tables are locked with '
+                        'Row Level Security, so the browser never sees correct answers before answering.'),
+            ('Multiplayer', 'Supabase Realtime (broadcast + presence channels)'),
+            ('Content', 'Scheduled Claude cloud agent, TriviaQA dataset (Hugging Face), Node.js validation and publishing script'),
+            ('Audio', 'Web Audio API (all sounds generated in code)'),
+            ('Hosting', 'Vercel + Supabase, entirely on free tiers'),
+        ],
+        'all_tags': ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Realtime',
+                     'MapLibre GL', 'Web Audio API', 'i18n', 'AI content pipeline', 'game design'],
+        'links_h': 'Project links',
+        'link_play': 'Play Rocktastic',
+        'link_repo': 'Code on GitHub',
+        'link_contact': 'Email me',
+        'contact_href': f'mailto:{EMAIL}',
+        'facts_h': 'Details',
+        'facts': [('Status', 'live'), ('Platform', 'web browser'), ('Editions', 'World, Europe'),
+                  ('Languages', 'English, Polish'), ('Price', 'free'), ('Original name', 'Odlot')],
+        'ask': 'Ask a question',
+        'showcase_label': 'Rocktastic: an example question and answer rarity tiers',
+        'tagline': 'From the Moon to Earth in 6 questions. The rarer your correct answer, the more fuel.',
+        'q_no': 'Question 2 / 6',
+        'question': 'Click a country the Danube flows through',
+        'answers': [('Germany', 'Common'), ('Austria', 'Uncommon'), ('Serbia', 'Rare'),
+                    ('Croatia', 'Impressive'), ('Bulgaria', 'ROCKTASTIC')],
+        'fuel': 'fuel',
+    },
+}
+
+ROCKTASTIC_SHORT_EN = ('A daily geography game: fly a rocket from the Moon back to Earth by answering 6 questions '
+                       'on a globe with no names. Every question has many correct countries, and the rarer your '
+                       'correct pick, the more fuel you earn.')
+
+# Teksty wspólnego szkieletu strony (nagłówek, stopka) – EN tylko na podstronie Rocktastic
+UI = {
+    'pl': {'skip': 'Przejdź do treści', 'nav': 'Główna nawigacja', 'projects': 'Projekty',
+           'privacy': 'Polityka prywatności', 'contact': 'Kontakt', 'theme': 'Przełącz jasny / ciemny motyw',
+           'cta': 'Napisz wiadomość', 'footer': 'Stopka', 'all': 'Wszystkie projekty', 'crumbs': 'Okruszki',
+           'sections': 'Sekcje projektu'},
+    'en': {'skip': 'Skip to content', 'nav': 'Main navigation', 'projects': 'Projects',
+           'privacy': 'Privacy policy', 'contact': 'Contact', 'theme': 'Toggle light / dark theme',
+           'cta': 'Send a message', 'footer': 'Footer', 'all': 'All projects', 'crumbs': 'Breadcrumbs',
+           'sections': 'Project sections'},
+}
 
 # ---------------------------------------------------------------- markdown → HTML
 EMAIL_RE = re.compile(r'\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b')
@@ -128,24 +333,26 @@ def markdown(md):
 
 
 # ---------------------------------------------------------------- szkielet
-def page(path, title, description, body, depth, nav='', absolute=False):
+def page(path, title, description, body, depth, nav='', absolute=False, lang='pl', alternates=()):
     p = '/' if absolute else '../' * depth
+    u = UI[lang]
     canonical = SITE_URL + '/' + path.replace('index.html', '')
-    nav_items = [('Projekty', 'index.html#projekty', 'projects'),
-                 ('Polityka prywatności', 'polityka-prywatnosci/', 'privacy'),
-                 ('Kontakt', 'index.html#kontakt', 'contact')]
+    alt = ''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE_URL}/{href}">\n' for code, href in alternates)
+    nav_items = [(u['projects'], 'index.html#projekty', 'projects'),
+                 (u['privacy'], 'polityka-prywatnosci/', 'privacy'),
+                 (u['contact'], 'index.html#kontakt', 'contact')]
     links = ''.join(
         f'<a href="{p}{href}"{" aria-current=page" if key == nav else ""}>{label}</a>'
         for label, href, key in nav_items)
     doc = f'''<!doctype html>
-<html lang="pl">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonical}">
-<meta property="og:title" content="{html.escape(title)}">
+{alt}<meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
@@ -157,13 +364,13 @@ def page(path, title, description, body, depth, nav='', absolute=False):
 <link rel="stylesheet" href="{p}assets/style.css">
 </head>
 <body>
-<a class="skip" href="#tresc">Przejdź do treści</a>
+<a class="skip" href="#tresc">{u['skip']}</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{p}index.html"><b>MB</b>marcelbialas.dev</a>
-    <nav class="nav" aria-label="Główna nawigacja">{links}</nav>
-    <button class="theme" type="button" data-theme-toggle aria-label="Przełącz jasny / ciemny motyw">{icon('sun', 'i sun')}{icon('moon', 'i moon')}</button>
-    <a class="btn btn-primary" href="{p}index.html#kontakt">Napisz wiadomość</a>
+    <nav class="nav" aria-label="{u['nav']}">{links}</nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="{u['theme']}">{icon('sun', 'i sun')}{icon('moon', 'i moon')}</button>
+    <a class="btn btn-primary" href="{p}index.html#kontakt">{u['cta']}</a>
   </div>
 </header>
 <main id="tresc">
@@ -172,10 +379,10 @@ def page(path, title, description, body, depth, nav='', absolute=False):
 <footer class="foot">
   <div class="wrap">
     <span>© <span data-year>{date.today().year}</span> Marcel Białas</span>
-    <nav aria-label="Stopka">
+    <nav aria-label="{u['footer']}">
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <a href="{GITHUB}">GitHub</a>
-      <a href="{p}polityka-prywatnosci/">Polityka prywatności</a>
+      <a href="{p}polityka-prywatnosci/">{u['privacy']}</a>
     </nav>
   </div>
 </footer>
@@ -233,6 +440,9 @@ def contact_form(project=None, heading='Zapytania i kontakt', intro=None, depth=
 def project_card(x):
     label, kind = x['status']
     tags = ''.join(f'<li>{t}</li>' for t in x['tags'])
+    second = (f'<a class="link quiet" href="{x["slug"]}/polityka-prywatnosci/">Polityka prywatności</a>'
+              if x.get('policy', True) else
+              f'<a class="link quiet" href="{x["url"]}">Zagraj {icon("ext")}</a>')
     return f'''<article class="card">
   <div>
     <div class="card-top">
@@ -245,7 +455,7 @@ def project_card(x):
   <ul class="tags">{tags}</ul>
   <div class="card-foot">
     <a class="link" href="{x['slug']}/">Podstrona projektu {icon('arrow')}</a>
-    <a class="link quiet" href="{x['slug']}/polityka-prywatnosci/">Polityka prywatności</a>
+    {second}
   </div>
 </article>'''
 
@@ -374,6 +584,91 @@ def build_project(x):
          project_shell(x, 'contact', form.replace('class="contact"', 'class="contact" style="margin-top:0"'), 2), 2)
 
 
+def rocktastic_showcase(t, p):
+    rows = ''.join(
+        f'<li style="--t:{hexc}"><span>{country}</span><b>{tier}</b><span class="mono">+{fuel}</span></li>'
+        for (country, tier), (hexc, fuel) in zip(t['answers'], RT_TIERS))
+    return f'''<figure class="showcase rt" style="margin:0" aria-label="{t['showcase_label']}">
+  <div class="brandmark">
+    <img class="wordmark" src="{p}assets/rocktastic-logo.png" alt="Rocktastic" width="820" height="145">
+    <span>{t['tagline']}</span>
+  </div>
+  <div class="quiz" aria-hidden="true">
+    <div class="q-no mono">{t['q_no']}</div>
+    <div class="q">{t['question']}</div>
+    <ul>{rows}</ul>
+    <div class="q-foot mono">+1 … +5 {t['fuel']}</div>
+  </div>
+</figure>'''
+
+
+def build_rocktastic(x):
+    """Podstrona Rocktastic w dwóch wersjach: /rocktastic/ (PL) i /rocktastic/en/ (EN)."""
+    for lang, t in ROCKTASTIC.items():
+        u = UI[lang]
+        depth = t['path'].count('/')
+        p = '../' * depth
+        other = {'pl': 'en/', 'en': '../'}[lang]
+        switch = ''.join(
+            f'<a href="{"./" if code == lang else other}" lang="{code}" hreflang="{code}"'
+            f'{" aria-current=true" if code == lang else ""}>{code.upper()}</a>' for code in ('pl', 'en'))
+        tabs = ''.join(f'<a href="#{anchor}"{" aria-current=page" if i == 0 else ""}>{label}</a>'
+                       for i, (label, anchor) in enumerate(t['tabs']))
+        about = ''.join(f'<p>{para}</p>' for para in t['about'])
+        feats = ''.join(f'<div class="feature"><h3>{icon(i)}{a}</h3><p>{b}</p></div>' for i, a, b in t['features'])
+        how = ''.join(f'<li>{item}</li>' for item in t['how'])
+        stack = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in t['stack'])
+        tags = ''.join(f'<li>{tag}</li>' for tag in t['all_tags'])
+        facts = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in t['facts'])
+        contact = t['contact_href'] if t['contact_href'].startswith('mailto:') else p + t['contact_href']
+        ext = icon('ext', 'i ext')
+        body = f'''<div class="wrap">
+  <nav class="crumbs" aria-label="{u['crumbs']}"><a href="{p}index.html#projekty">{icon('back')}{u['all']}</a><span>/</span><span>{x['name']}</span>
+    <span class="lang" role="group" aria-label="Język / Language">{switch}</span></nav>
+  <header class="hero">
+    <div>
+      <div class="meta"><span class="pill mono">{t['platform']}</span><span class="pill ok">{t['status']}</span><span class="mono muted">{t['daily']}</span></div>
+      <h1>{x['name']}</h1>
+      <p class="lead">{x['short'] if lang == 'pl' else ROCKTASTIC_SHORT_EN}</p>
+    </div>
+    <div class="actions"><a class="btn btn-primary" href="{x['url']}">{icon('rocket')}{t['play']}</a><a class="btn btn-ghost" href="{x['repo']}">{icon('github')}{t['code']}</a></div>
+  </header>
+  <div class="layout">
+    <div>
+      <nav class="tabs" aria-label="{u['sections']}">{tabs}</nav>
+      <div id="{t['tabs'][0][1]}" class="anchor">{rocktastic_showcase(t, p)}</div>
+      <div class="prose" style="margin-top:28px"><h2>{t['about_h']}</h2>{about}</div>
+      <div class="features">{feats}</div>
+      <div class="prose anchor" id="{t['tabs'][1][1]}" style="margin-top:36px"><h2>{t['how_h']}</h2><ul>{how}</ul></div>
+      <section class="anchor" id="{t['tabs'][2][1]}" style="margin-top:36px">
+        <div class="prose"><h2>{t['stack_h']}</h2></div>
+        <dl class="stack">{stack}</dl>
+        <ul class="tags" style="margin-top:16px">{tags}</ul>
+      </section>
+    </div>
+    <aside class="aside">
+      <section class="box">
+        <h2>{t['links_h']}</h2>
+        <ul class="links">
+          <li><a href="{x['url']}">{icon('rocket')}<span>{t['link_play']}</span>{ext}</a></li>
+          <li><a href="{x['repo']}">{icon('github')}<span>{t['link_repo']}</span>{ext}</a></li>
+          <li><a href="{contact}">{icon('mail')}<span>{t['link_contact']}</span></a></li>
+        </ul>
+      </section>
+      <section class="box">
+        <h2>{t['facts_h']}</h2>
+        <dl>{facts}</dl>
+        <a class="btn btn-primary btn-block" href="{x['url']}">{icon('rocket')}{t['play']}</a>
+        <a class="btn btn-ghost btn-block" href="{contact}">{icon('mail')}{t['ask']}</a>
+      </section>
+    </aside>
+  </div>
+</div>'''
+        desc = x['short'] if lang == 'pl' else ROCKTASTIC_SHORT_EN
+        page(t['path'], t['title'], desc, body, depth, lang=lang,
+             alternates=[('pl', 'rocktastic/'), ('en', 'rocktastic/en/'), ('x-default', 'rocktastic/')])
+
+
 def build_privacy():
     md = (ROOT / 'content' / 'polityka-prywatnosci.md').read_text(encoding='utf-8')
     body = f'<div class="wrap"><article class="prose doc" style="padding-top:36px">{markdown(md)}</article></div>'
@@ -391,8 +686,9 @@ def build_404():
 
 
 def build_meta():
-    urls = ['', 'polityka-prywatnosci/'] + [f'{x["slug"]}/{s}' for x in PROJECTS
-                                            for s in ('', 'polityka-prywatnosci/', 'kontakt/')]
+    urls = ['', 'polityka-prywatnosci/'] + [
+        f'{x["slug"]}/{s}' for x in PROJECTS
+        for s in (('', 'polityka-prywatnosci/', 'kontakt/') if x.get('policy', True) else ('', 'en/'))]
     today = date.today().isoformat()
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -406,7 +702,10 @@ def build_meta():
 if __name__ == '__main__':
     build_index()
     for project in PROJECTS:
-        build_project(project)
+        if project['slug'] == 'rocktastic':
+            build_rocktastic(project)
+        else:
+            build_project(project)
     build_privacy()
     build_404()
     build_meta()

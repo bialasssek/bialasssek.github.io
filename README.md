@@ -5,6 +5,7 @@ Strona z projektami Marcela Białasa (GitHub Pages, czysty HTML/CSS/JS, bez cook
 ## Struktura
 - `index.html` – lista projektów + formularz kontaktowy
 - `kilo/` – podstrona KILO, `kilo/polityka-prywatnosci/` (URL do App Store Connect), `kilo/kontakt/` (Support URL)
+- `rocktastic/` (PL) i `rocktastic/en/` (EN) – podstrona gry Rocktastic z przełącznikiem języka; teksty w `ROCKTASTIC` w `tools/build.py`
 - `polityka-prywatnosci/` – polityka samej strony
 - `assets/` – style, skrypt (motyw + formularz), czcionki (lokalnie), ikony
 - `content/` – teksty polityk w Markdown

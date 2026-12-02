@@ -52,10 +52,20 @@
     <a class="link quiet" href="kilo/polityka-prywatnosci/">Polityka prywatności</a>
   </div>
 </article>
-<article class="card soon">
-  <span class="pill">W przygotowaniu</span>
-  <h3>Kolejny projekt</h3>
-  <p>Tu pojawią się następne aplikacje. Masz pomysł, czego brakuje? <a class="link" href="#kontakt">Napisz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+<article class="card">
+  <div>
+    <div class="card-top">
+      <img src="assets/rocktastic-icon.png" alt="" width="56" height="56">
+      <div><h3>Rocktastic</h3><div class="mono muted">Web · gra przeglądarkowa</div></div>
+      <span class="pill ok">Online</span>
+    </div>
+    <p style="margin-top:14px">Codzienna gra geograficzna: leć rakietą z Księżyca na Ziemię, odpowiadając na 6 pytań na globusie bez nazw. Każde pytanie ma wiele poprawnych krajów – im rzadszy poprawny wybór, tym więcej paliwa.</p>
+  </div>
+  <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>MapLibre GL</li><li>Claude</li></ul>
+  <div class="card-foot">
+    <a class="link" href="rocktastic/">Podstrona projektu <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="link quiet" href="https://odlot-rocktastic.vercel.app">Zagraj <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+  </div>
 </article>
     </div>
   </section>
@@ -72,7 +82,7 @@
   <form id="contact-form" novalidate>
     <div class="field"><label for="name">Imię</label><input id="name" name="name" autocomplete="name" maxlength="80" placeholder="np. Anna" required></div>
     <div class="field"><label for="email">Twój adres e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="twoj@adres.pl" required></div>
-    <div class="field full"><label for="project">Dotyczy</label><select id="project" name="project"><option value="">Ogólne / współpraca</option><option>KILO</option></select></div>
+    <div class="field full"><label for="project">Dotyczy</label><select id="project" name="project"><option value="">Ogólne / współpraca</option><option>KILO</option><option>Rocktastic</option></select></div>
     <div class="field full"><label for="message">Wiadomość</label><textarea id="message" name="message" maxlength="4000" placeholder="Napisz, w czym mogę pomóc…" required></textarea></div>
     <label class="hp" aria-hidden="true">Nie wypełniaj<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
     <div class="h-captcha" data-captcha="true"></div>
