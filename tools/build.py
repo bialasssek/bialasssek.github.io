@@ -103,7 +103,7 @@ PROJECTS = [
                  'na globusie bez nazw. Każde pytanie ma wiele poprawnych krajów – im rzadszy poprawny '
                  'wybór, tym więcej paliwa.',
         'tags': ['Next.js', 'TypeScript', 'Supabase', 'MapLibre GL', 'Claude'],
-        'url': 'https://odlot-rocktastic.vercel.app',
+        'url': 'https://rocktastic.vercel.app',
         'policy': False,
     },
 ]
