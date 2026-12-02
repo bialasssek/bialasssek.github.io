@@ -20,7 +20,7 @@ EMAIL = 'marcelbialas.dev@gmail.com'
 GITHUB = 'https://github.com/bialasssek'
 # Google Search Console → Dodaj usługę → Prefiks URL → weryfikacja „Tag HTML”:
 # wklej tu samą wartość content="…" z podanego tagu, potem python3 tools/build.py i push.
-GOOGLE_VERIFICATION = ''
+GOOGLE_VERIFICATION = 'wufdf_UZYuAIcdJoUpOuRuRx1O-GHu9gUXbhOLMCvv8'
 # Twoje profile – Google łączy je ze stroną (dopisz LinkedIn, Instagram itd.)
 SAME_AS = [GITHUB]
 APP_POLICY = ROOT.parent / 'flutter_aplication_1' / 'assets' / 'legal' / 'polityka_prywatnosci.md'
