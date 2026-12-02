@@ -97,7 +97,7 @@ PROJECTS = [
         'slug': 'rocktastic',
         'name': 'Rocktastic',
         'icon': 'assets/rocktastic-icon.png',
-        'platform': 'Web · gra przeglądarkowa',
+        'platform': 'Web · iOS wkrótce',
         'status': ('Online', 'ok'),
         'short': 'Codzienna gra geograficzna: leć rakietą z Księżyca na Ziemię, odpowiadając na 6 pytań '
                  'na globusie bez nazw. Każde pytanie ma wiele poprawnych krajów – im rzadszy poprawny '
@@ -118,6 +118,7 @@ ROCKTASTIC = {
         'title': 'Rocktastic – codzienna gra geograficzna – Marcel Białas',
         'platform': 'Web · gra przeglądarkowa',
         'status': 'Online',
+        'ios_pill': 'iOS wkrótce',
         'daily': 'Nowe pytania codziennie',
         'updated': 'Aktualizacja: 2.12.2026',
         'play': 'Zagraj teraz',
@@ -140,6 +141,9 @@ ROCKTASTIC = {
             'z bazy TriviaQA, z motywu każdej tworzy nowe pytanie z zestawem krajów (po polsku i angielsku) '
             'i układa odpowiedzi od oczywistych do zaskakujących. Skrypt walidujący sprawdza każde pytanie '
             'przed publikacją.',
+            'Wkrótce Rocktastic trafi też na iPhone’a. Wersja na iOS będzie tak samo dopracowana jak wersja '
+            'webowa: te same codzienne misje, edycje Świat i Europa, teleskopy, Pamiętnik Astronauty '
+            'i pojedynki na żywo – zaproszenia do pojedynków również będą działać.',
         ],
         'features': [
             ('rocket', 'Codzienna misja', '6 pytań, każde z wieloma poprawnymi krajami. Punktacja za rzadkość w 5 poziomach, liczona na żywo z odpowiedzi wszystkich graczy.'),
@@ -150,6 +154,7 @@ ROCKTASTIC = {
             ('lang', 'Dwa języki', 'Polski i angielski, z przełącznikiem języka i przetłumaczonymi nazwami na mapie.'),
             ('sound', 'Dźwięk z kodu', 'Delikatne dźwięki syntezowane przez Web Audio API, bez plików audio.'),
             ('spark', 'Pytania od AI', 'Zaplanowany agent Claude + wskazówki z TriviaQA + automatyczna walidacja.'),
+            ('apple', 'Wkrótce na iOS', 'Aplikacja na iPhone’a tak samo dobra jak wersja webowa, z działającymi zaproszeniami do pojedynków.'),
         ],
         'how_h': 'Jak to działa',
         'how': [
@@ -179,7 +184,7 @@ ROCKTASTIC = {
         'link_contact': 'Napisz do mnie',
         'contact_href': 'index.html#kontakt',
         'facts_h': 'Informacje',
-        'facts': [('Status', 'online'), ('Platforma', 'przeglądarka'), ('Edycje', 'Świat, Europa'),
+        'facts': [('Status', 'online'), ('Platforma', 'przeglądarka, iOS (wkrótce)'), ('Edycje', 'Świat, Europa'),
                   ('Języki', 'polski, angielski'), ('Cena', 'darmowa'), ('Pierwotna nazwa', 'Odlot')],
         'ask': 'Zadaj pytanie',
         'showcase_label': 'Rocktastic: przykładowe pytanie i poziomy rzadkości odpowiedzi',
@@ -195,6 +200,7 @@ ROCKTASTIC = {
         'title': 'Rocktastic – a daily geography game – Marcel Białas',
         'platform': 'Web · browser game',
         'status': 'Live',
+        'ios_pill': 'iOS coming soon',
         'daily': 'New questions every day',
         'updated': 'Updated: Dec 2, 2026',
         'play': 'Play now',
@@ -217,6 +223,9 @@ ROCKTASTIC = {
             'trivia clues from the TriviaQA dataset, turns each clue’s theme into a new country-set question in '
             'English and Polish, and orders the answers from obvious to obscure. A validation script then '
             'checks every question before it’s published.',
+            'Rocktastic is coming to iPhone soon. The iOS version will be just as polished as the web version: '
+            'the same daily missions, World and Europe editions, telescopes, Astronaut’s Log and live duels – '
+            'and duel invites will work there too.',
         ],
         'features': [
             ('rocket', 'Daily mission', '6 questions with many correct countries each. Rarity-based scoring in 5 tiers, live from all players.'),
@@ -227,6 +236,7 @@ ROCKTASTIC = {
             ('lang', 'Two languages', 'English and Polish, with a language switch and localized map labels.'),
             ('sound', 'Synthesized sound', 'Soft sound design built with the Web Audio API, no audio files.'),
             ('spark', 'AI question pipeline', 'Scheduled Claude agent + TriviaQA seeds + automatic validation.'),
+            ('apple', 'Coming to iOS', 'An iPhone app as good as the web version, with working duel invites.'),
         ],
         'how_h': 'How it works',
         'how': [
@@ -256,7 +266,7 @@ ROCKTASTIC = {
         'link_contact': 'Email me',
         'contact_href': f'mailto:{EMAIL}',
         'facts_h': 'Details',
-        'facts': [('Status', 'live'), ('Platform', 'web browser'), ('Editions', 'World, Europe'),
+        'facts': [('Status', 'live'), ('Platform', 'web browser, iOS (coming soon)'), ('Editions', 'World, Europe'),
                   ('Languages', 'English, Polish'), ('Price', 'free'), ('Original name', 'Odlot')],
         'ask': 'Ask a question',
         'showcase_label': 'Rocktastic: an example question and answer rarity tiers',
@@ -643,7 +653,7 @@ def build_rocktastic(x):
     <span class="lang" role="group" aria-label="Język / Language">{switch}</span></nav>
   <header class="hero">
     <div>
-      <div class="meta"><span class="pill mono">{t['platform']}</span><span class="pill ok">{t['status']}</span><span class="mono muted">{t['daily']}</span></div>
+      <div class="meta"><span class="pill mono">{t['platform']}</span><span class="pill ok">{t['status']}</span><span class="pill warn">{t['ios_pill']}</span><span class="mono muted">{t['daily']}</span></div>
       <h1>{x['name']}</h1>
       <p class="lead">{x['short'] if lang == 'pl' else ROCKTASTIC_SHORT_EN}</p>
     </div>
