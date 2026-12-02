@@ -46,6 +46,36 @@
 		const started = Date.now();
 		const status = form.querySelector(".status");
 		const button = form.querySelector("button[type=submit]");
+		const en = document.documentElement.lang === "en";
+		const T = en
+			? {
+					sent: "Thanks! Your message has been sent.",
+					wait: "One moment… try again in a few seconds.",
+					fill: "Please fill in your name, email and message (min. 10 characters).",
+					email: "Check your email address – it doesn't look right.",
+					links: "Your message has too many links. Please remove some.",
+					mailto: `Opening your email app… If nothing happens, email ${EMAIL} directly.`,
+					cooldown: "Your message has already been sent. You can send another one shortly.",
+					captcha: "Please tick “I am human”.",
+					sending: "Sending…",
+					ok: "Thanks! Your message arrived – I'll reply as soon as I can.",
+					fail: (m) => `Couldn't send (${m}). Please email ${EMAIL} directly.`,
+					subject: "Message",
+				}
+			: {
+					sent: "Dziękuję! Wiadomość została wysłana.",
+					wait: "Chwileczkę… spróbuj ponownie za kilka sekund.",
+					fill: "Uzupełnij imię, e-mail i wiadomość (min. 10 znaków).",
+					email: "Sprawdź adres e-mail – wygląda na niepoprawny.",
+					links: "Wiadomość zawiera zbyt wiele linków. Usuń część z nich.",
+					mailto: `Otwieram program pocztowy… Jeśli nic się nie stało, napisz bezpośrednio na ${EMAIL}.`,
+					cooldown: "Wiadomość została już wysłana. Następną możesz wysłać za chwilę.",
+					captcha: "Zaznacz „Nie jestem robotem”.",
+					sending: "Wysyłanie…",
+					ok: "Dziękuję! Wiadomość dotarła – odpowiem najszybciej, jak się da.",
+					fail: (m) => `Nie udało się wysłać (${m}). Napisz bezpośrednio na ${EMAIL}.`,
+					subject: "Wiadomość",
+				};
 		const show = (text, kind) => {
 			status.hidden = false;
 			status.textContent = text;
@@ -69,12 +99,12 @@
 
 			// pułapki na boty: ukryte pole + zbyt szybkie wysłanie
 			if (data.botcheck || data.website) {
-				show("Dziękuję! Wiadomość została wysłana.", "ok");
+				show(T.sent, "ok");
 				form.reset();
 				return;
 			}
 			if ((Date.now() - started) / 1000 < MIN_SECONDS) {
-				show("Chwileczkę… spróbuj ponownie za kilka sekund.", "err");
+				show(T.wait, "err");
 				return;
 			}
 
@@ -83,51 +113,45 @@
 				!data.email?.trim() ||
 				(data.message || "").trim().length < 10
 			) {
-				show("Uzupełnij imię, e-mail i wiadomość (min. 10 znaków).", "err");
+				show(T.fill, "err");
 				return;
 			}
 			if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) {
-				show("Sprawdź adres e-mail – wygląda na niepoprawny.", "err");
+				show(T.email, "err");
 				return;
 			}
 			if ((data.message.match(/https?:\/\//g) || []).length > 3) {
-				show("Wiadomość zawiera zbyt wiele linków. Usuń część z nich.", "err");
+				show(T.links, "err");
 				return;
 			}
 
 			const topic = data.project ? `[${data.project}] ` : "";
-			const subject = `${topic}${data.topic || "Wiadomość"} – ${data.name.trim()}`;
+			const subject = `${topic}${data.topic || T.subject} – ${data.name.trim()}`;
 
 			// bez klucza: otwórz program pocztowy
 			if (!WEB3FORMS_KEY) {
 				const body = `${data.message.trim()}\n\n—\n${data.name.trim()} <${data.email.trim()}>`;
 				window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-				show(
-					`Otwieram program pocztowy… Jeśli nic się nie stało, napisz bezpośrednio na ${EMAIL}.`,
-					"",
-				);
+				show(T.mailto, "");
 				return;
 			}
 
 			try {
 				const last = Number(localStorage.getItem("contact_last") || 0);
 				if (Date.now() - last < COOLDOWN_MINUTES * 60000) {
-					show(
-						"Wiadomość została już wysłana. Następną możesz wysłać za chwilę.",
-						"err",
-					);
+					show(T.cooldown, "err");
 					return;
 				}
 			} catch {}
 
 			const captcha = form.querySelector('[name="h-captcha-response"]');
 			if (captcha && !captcha.value) {
-				show("Zaznacz „Nie jestem robotem”.", "err");
+				show(T.captcha, "err");
 				return;
 			}
 
 			button.disabled = true;
-			show("Wysyłanie…", "");
+			show(T.sending, "");
 			try {
 				const res = await fetch("https://api.web3forms.com/submit", {
 					method: "POST",
@@ -152,20 +176,14 @@
 				const json = await res.json();
 				if (!res.ok || !json.success)
 					throw new Error(json.message || res.status);
-				show(
-					"Dziękuję! Wiadomość dotarła – odpowiem najszybciej, jak się da.",
-					"ok",
-				);
+				show(T.ok, "ok");
 				form.reset();
 				try {
 					localStorage.setItem("contact_last", String(Date.now()));
 				} catch {}
 				window.hcaptcha?.reset?.();
 			} catch (err) {
-				show(
-					`Nie udało się wysłać (${err.message}). Napisz bezpośrednio na ${EMAIL}.`,
-					"err",
-				);
+				show(T.fail(err.message), "err");
 			} finally {
 				button.disabled = false;
 			}

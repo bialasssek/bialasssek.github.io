@@ -93,7 +93,7 @@ PROJECTS = [
         ],
     },
     {
-        # Gra webowa: bez polityki i podstrony kontaktu, podstrona po polsku i angielsku (ROCKTASTIC niżej)
+        # Gra webowa: podstrony po polsku i angielsku (ROCKTASTIC niżej), polityka w content/rocktastic-*.md
         'slug': 'rocktastic',
         'name': 'Rocktastic',
         'icon': 'assets/rocktastic-icon.png',
@@ -104,7 +104,7 @@ PROJECTS = [
                  'wybór, tym więcej paliwa.',
         'tags': ['Next.js', 'TypeScript', 'Supabase', 'MapLibre GL', 'Claude'],
         'url': 'https://rocktastic.vercel.app',
-        'policy': False,
+        'pages': ('', 'polityka-prywatnosci/', 'kontakt/', 'en/', 'en/privacy/', 'en/contact/'),
     },
 ]
 
@@ -122,7 +122,20 @@ ROCKTASTIC = {
         'daily': 'Nowe pytania codziennie',
         'updated': 'Aktualizacja: 2.12.2026',
         'play': 'Zagraj teraz',
-        'tabs': [('Opis projektu', 'opis'), ('Jak to działa', 'jak-to-dziala'), ('Technologie', 'technologie')],
+        'pages': {'about': 'rocktastic/', 'privacy': 'rocktastic/polityka-prywatnosci/',
+                  'contact': 'rocktastic/kontakt/'},
+        'tabs': [('Opis projektu', 'about'), ('Polityka prywatności', 'privacy'), ('Zgłoś błąd / kontakt', 'contact')],
+        'anchors': ['opis', 'jak-to-dziala', 'technologie'],
+        'policy_file': 'rocktastic-polityka-prywatnosci.md',
+        'policy_title': 'Polityka prywatności – Rocktastic',
+        'policy_desc': 'Polityka prywatności gry Rocktastic: jakie dane zapisuje gra, po co i jakie masz prawa.',
+        'contact_title': 'Kontakt i wsparcie – Rocktastic',
+        'contact_desc': 'Wsparcie gry Rocktastic: zgłoś błąd, zaproponuj funkcję lub pytanie, napisz do mnie.',
+        'contact_h': 'Zgłoś błąd lub pomysł',
+        'contact_intro': 'Coś nie działa w Rocktastic, pytanie ma błąd albo masz pomysł na funkcję? Opisz, co się '
+                         'stało – najlepiej z nazwą przeglądarki lub modelem telefonu i numerem misji.',
+        'contact_btn': 'Kontakt',
+        'link_privacy': 'Polityka prywatności',
         'about_h': 'O grze',
         'about': [
             'Rocktastic to codzienna gra geograficzna w duchu Wordle, z jednym twistem: każde pytanie '
@@ -181,8 +194,7 @@ ROCKTASTIC = {
                      'MapLibre GL', 'Web Audio API', 'i18n', 'pipeline AI', 'game design'],
         'links_h': 'Linki do projektu',
         'link_play': 'Zagraj w Rocktastic',
-        'link_contact': 'Napisz do mnie',
-        'contact_href': 'index.html#kontakt',
+        'link_contact': 'Zgłoś błąd lub pomysł',
         'facts_h': 'Informacje',
         'facts': [('Status', 'online'), ('Platforma', 'przeglądarka, iOS (wkrótce)'), ('Edycje', 'Świat, Europa'),
                   ('Języki', 'polski, angielski'), ('Cena', 'darmowa'), ('Pierwotna nazwa', 'Odlot')],
@@ -204,7 +216,20 @@ ROCKTASTIC = {
         'daily': 'New questions every day',
         'updated': 'Updated: Dec 2, 2026',
         'play': 'Play now',
-        'tabs': [('Overview', 'overview'), ('How it works', 'how-it-works'), ('Built with', 'built-with')],
+        'pages': {'about': 'rocktastic/en/', 'privacy': 'rocktastic/en/privacy/',
+                  'contact': 'rocktastic/en/contact/'},
+        'tabs': [('Overview', 'about'), ('Privacy policy', 'privacy'), ('Report a bug / contact', 'contact')],
+        'anchors': ['overview', 'how-it-works', 'built-with'],
+        'policy_file': 'rocktastic-privacy-policy.md',
+        'policy_title': 'Privacy Policy – Rocktastic',
+        'policy_desc': 'Rocktastic privacy policy: what data the game stores, why, and what your rights are.',
+        'contact_title': 'Contact and support – Rocktastic',
+        'contact_desc': 'Rocktastic support: report a bug, suggest a feature or a question, get in touch.',
+        'contact_h': 'Report a bug or share an idea',
+        'contact_intro': 'Something not working in Rocktastic, a question with a mistake, or an idea for a feature? '
+                         'Tell me what happened – ideally with your browser or phone model and the mission number.',
+        'contact_btn': 'Contact',
+        'link_privacy': 'Privacy policy',
         'about_h': 'About the game',
         'about': [
             'Rocktastic is a daily geography game in the spirit of Wordle, with a twist: every question '
@@ -263,8 +288,7 @@ ROCKTASTIC = {
                      'MapLibre GL', 'Web Audio API', 'i18n', 'AI content pipeline', 'game design'],
         'links_h': 'Project links',
         'link_play': 'Play Rocktastic',
-        'link_contact': 'Email me',
-        'contact_href': f'mailto:{EMAIL}',
+        'link_contact': 'Report a bug or idea',
         'facts_h': 'Details',
         'facts': [('Status', 'live'), ('Platform', 'web browser, iOS (coming soon)'), ('Editions', 'World, Europe'),
                   ('Languages', 'English, Polish'), ('Price', 'free'), ('Original name', 'Odlot')],
@@ -335,7 +359,7 @@ def markdown(md):
             out.append(f'<h1>{inline(line[2:])}</h1>')
         elif line.startswith('## '):
             out.append(f'<h2>{inline(line[3:])}</h2>')
-        elif line.startswith('Obowiązuje od:'):
+        elif line.startswith(('Obowiązuje od:', 'Ostatnia aktualizacja:', 'Last updated:')):
             out.append(f'<p class="date">{inline(line)}</p>')
         else:
             out.append(f'<p>{inline(line)}</p>')
@@ -412,16 +436,38 @@ def page(path, title, description, body, depth, nav='', absolute=False, lang='pl
     print('✓', path)
 
 
-def contact_form(project=None, heading='Zapytania i kontakt', intro=None, depth=0):
+FORM_TEXT = {
+    'pl': {'heading': 'Zapytania i kontakt',
+           'intro': 'Masz pytanie dotyczące aplikacji, chcesz zgłosić błąd lub porozmawiać '
+                    'o współpracy? Napisz przez formularz albo bezpośrednio na mój e-mail.',
+           'topic': 'Temat', 'topics': ['Zgłoszenie błędu', 'Pomysł na funkcję', 'Pytanie', 'Inne'],
+           'reply': 'Zwykle odpowiadam w ciągu kilku dni', 'nospam': 'Bez newslettera i bez przekazywania danych dalej',
+           'name': 'Imię', 'name_ph': 'np. Anna', 'email': 'Twój adres e-mail', 'email_ph': 'twoj@adres.pl',
+           'message': 'Wiadomość', 'message_ph': 'Napisz, w czym mogę pomóc…', 'hp': 'Nie wypełniaj',
+           'note': 'Dane wykorzystam wyłącznie do odpowiedzi.', 'privacy': 'Polityka prywatności',
+           'send': 'Wyślij wiadomość'},
+    'en': {'heading': 'Questions and contact',
+           'intro': 'Have a question, want to report a bug or talk about working together? '
+                    'Use the form or email me directly.',
+           'topic': 'Topic', 'topics': ['Bug report', 'Feature idea', 'Question', 'Other'],
+           'reply': 'I usually reply within a few days', 'nospam': 'No newsletter, and your data is never passed on',
+           'name': 'Name', 'name_ph': 'e.g. Anna', 'email': 'Your email address', 'email_ph': 'you@example.com',
+           'message': 'Message', 'message_ph': 'Tell me how I can help…', 'hp': 'Do not fill in',
+           'note': 'I will use your details only to reply.', 'privacy': 'Privacy policy',
+           'send': 'Send message'},
+}
+
+
+def contact_form(project=None, heading=None, intro=None, depth=0, lang='pl'):
     p = '../' * depth
-    intro = intro or ('Masz pytanie dotyczące aplikacji, chcesz zgłosić błąd lub porozmawiać '
-                      'o współpracy? Napisz przez formularz albo bezpośrednio na mój e-mail.')
+    f = FORM_TEXT[lang]
+    heading = heading or f['heading']
+    intro = intro or f['intro']
     if project:
+        topics = ''.join(f'<option>{t}</option>' for t in f['topics'])
         choice = (f'<input type="hidden" name="project" value="{project}">'
-                  '<div class="field full"><label for="topic">Temat</label>'
-                  '<select id="topic" name="topic"><option>Zgłoszenie błędu</option>'
-                  '<option>Pomysł na funkcję</option><option>Pytanie</option><option>Inne</option>'
-                  '</select></div>')
+                  f'<div class="field full"><label for="topic">{f["topic"]}</label>'
+                  f'<select id="topic" name="topic">{topics}</select></div>')
     else:
         options = ''.join(f'<option>{x["name"]}</option>' for x in PROJECTS)
         choice = ('<div class="field full"><label for="project">Dotyczy</label>'
@@ -432,21 +478,21 @@ def contact_form(project=None, heading='Zapytania i kontakt', intro=None, depth=
     <p>{intro}</p>
     <ul class="facts">
       <li>{icon('mail')}<a class="mono" href="mailto:{EMAIL}">{EMAIL}</a></li>
-      <li>{icon('clock')}Zwykle odpowiadam w ciągu kilku dni</li>
-      <li>{icon('shield')}Bez newslettera i bez przekazywania danych dalej</li>
+      <li>{icon('clock')}{f['reply']}</li>
+      <li>{icon('shield')}{f['nospam']}</li>
     </ul>
   </div>
   <form id="contact-form" novalidate>
-    <div class="field"><label for="name">Imię</label><input id="name" name="name" autocomplete="name" maxlength="80" placeholder="np. Anna" required></div>
-    <div class="field"><label for="email">Twój adres e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="twoj@adres.pl" required></div>
+    <div class="field"><label for="name">{f['name']}</label><input id="name" name="name" autocomplete="name" maxlength="80" placeholder="{f['name_ph']}" required></div>
+    <div class="field"><label for="email">{f['email']}</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="{f['email_ph']}" required></div>
     {choice}
-    <div class="field full"><label for="message">Wiadomość</label><textarea id="message" name="message" maxlength="4000" placeholder="Napisz, w czym mogę pomóc…" required></textarea></div>
-    <label class="hp" aria-hidden="true">Nie wypełniaj<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+    <div class="field full"><label for="message">{f['message']}</label><textarea id="message" name="message" maxlength="4000" placeholder="{f['message_ph']}" required></textarea></div>
+    <label class="hp" aria-hidden="true">{f['hp']}<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
     <div class="h-captcha" data-captcha="true"></div>
     <p class="status" role="status" hidden></p>
     <div class="form-foot">
-      <small>Dane wykorzystam wyłącznie do odpowiedzi. <a href="{p}polityka-prywatnosci/">Polityka prywatności</a></small>
-      <button class="btn btn-primary" type="submit">Wyślij wiadomość</button>
+      <small>{f['note']} <a href="{p}polityka-prywatnosci/">{f['privacy']}</a></small>
+      <button class="btn btn-primary" type="submit">{f['send']}</button>
     </div>
   </form>
 </section>'''
@@ -456,9 +502,8 @@ def contact_form(project=None, heading='Zapytania i kontakt', intro=None, depth=
 def project_card(x):
     label, kind = x['status']
     tags = ''.join(f'<li>{t}</li>' for t in x['tags'])
-    second = (f'<a class="link quiet" href="{x["slug"]}/polityka-prywatnosci/">Polityka prywatności</a>'
-              if x.get('policy', True) else
-              f'<a class="link quiet" href="{x["url"]}">Zagraj {icon("ext")}</a>')
+    second = (f'<a class="link quiet" href="{x["url"]}">Zagraj {icon("ext")}</a>' if x.get('url') else
+              f'<a class="link quiet" href="{x["slug"]}/polityka-prywatnosci/">Polityka prywatności</a>')
     return f'''<article class="card">
   <div>
     <div class="card-top">
@@ -628,27 +673,21 @@ def rocktastic_showcase(t, p):
 </figure>'''
 
 
-def build_rocktastic(x):
-    """Podstrona Rocktastic w dwóch wersjach: /rocktastic/ (PL) i /rocktastic/en/ (EN)."""
-    for lang, t in ROCKTASTIC.items():
-        u = UI[lang]
-        depth = t['path'].count('/')
-        p = '../' * depth
-        other = {'pl': 'en/', 'en': '../'}[lang]
-        switch = ''.join(
-            f'<a href="{"./" if code == lang else other}" lang="{code}" hreflang="{code}"'
-            f'{" aria-current=true" if code == lang else ""}>{code.upper()}</a>' for code in ('pl', 'en'))
-        tabs = ''.join(f'<a href="#{anchor}"{" aria-current=page" if i == 0 else ""}>{label}</a>'
-                       for i, (label, anchor) in enumerate(t['tabs']))
-        about = ''.join(f'<p>{para}</p>' for para in t['about'])
-        feats = ''.join(f'<div class="feature"><h3>{icon(i)}{a}</h3><p>{b}</p></div>' for i, a, b in t['features'])
-        how = ''.join(f'<li>{item}</li>' for item in t['how'])
-        stack = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in t['stack'])
-        tags = ''.join(f'<li>{tag}</li>' for tag in t['all_tags'])
-        facts = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in t['facts'])
-        contact = t['contact_href'] if t['contact_href'].startswith('mailto:') else p + t['contact_href']
-        ext = icon('ext', 'i ext')
-        body = f'''<div class="wrap">
+def rocktastic_shell(x, lang, tab, inner):
+    """Wspólny szkielet podstron Rocktastic (opis, polityka, kontakt) w danym języku."""
+    t, u = ROCKTASTIC[lang], UI[lang]
+    depth = t['pages'][tab].count('/')
+    p = '../' * depth
+    other = 'en' if lang == 'pl' else 'pl'
+    switch = ''.join(
+        f'<a href="{"./" if code == lang else p + ROCKTASTIC[other]["pages"][tab]}" lang="{code}" hreflang="{code}"'
+        f'{" aria-current=true" if code == lang else ""}>{code.upper()}</a>' for code in ('pl', 'en'))
+    link = {key: p + path for key, path in t['pages'].items()}
+    tabs = ''.join(f'<a href="{link[key]}"{" aria-current=page" if key == tab else ""}>{label}</a>'
+                   for label, key in t['tabs'])
+    facts = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in t['facts'])
+    ext = icon('ext', 'i ext')
+    return f'''<div class="wrap">
   <nav class="crumbs" aria-label="{u['crumbs']}"><a href="{p}index.html#projekty">{icon('back')}{u['all']}</a><span>/</span><span>{x['name']}</span>
     <span class="lang" role="group" aria-label="Język / Language">{switch}</span></nav>
   <header class="hero">
@@ -657,41 +696,72 @@ def build_rocktastic(x):
       <h1>{x['name']}</h1>
       <p class="lead">{x['short'] if lang == 'pl' else ROCKTASTIC_SHORT_EN}</p>
     </div>
-    <div class="actions"><a class="btn btn-primary" href="{x['url']}">{icon('rocket')}{t['play']}</a></div>
+    <div class="actions"><a class="btn btn-primary" href="{x['url']}">{icon('rocket')}{t['play']}</a><a class="btn btn-ghost" href="{link['contact']}">{icon('mail')}{t['contact_btn']}</a></div>
   </header>
   <div class="layout">
     <div>
       <nav class="tabs" aria-label="{u['sections']}">{tabs}</nav>
-      <div id="{t['tabs'][0][1]}" class="anchor">{rocktastic_showcase(t, p)}</div>
-      <div class="prose" style="margin-top:28px"><h2>{t['about_h']}</h2>{about}</div>
-      <div class="features">{feats}</div>
-      <div class="prose anchor" id="{t['tabs'][1][1]}" style="margin-top:36px"><h2>{t['how_h']}</h2><ul>{how}</ul></div>
-      <section class="anchor" id="{t['tabs'][2][1]}" style="margin-top:36px">
-        <div class="prose"><h2>{t['stack_h']}</h2></div>
-        <dl class="stack">{stack}</dl>
-        <ul class="tags" style="margin-top:16px">{tags}</ul>
-      </section>
+      {inner}
     </div>
     <aside class="aside">
       <section class="box">
         <h2>{t['links_h']}</h2>
         <ul class="links">
           <li><a href="{x['url']}">{icon('rocket')}<span>{t['link_play']}</span>{ext}</a></li>
-          <li><a href="{contact}">{icon('mail')}<span>{t['link_contact']}</span></a></li>
+          <li><a href="{link['privacy']}">{icon('shield')}<span>{t['link_privacy']}</span></a></li>
+          <li><a href="{link['contact']}">{icon('mail')}<span>{t['link_contact']}</span></a></li>
         </ul>
       </section>
       <section class="box">
         <h2>{t['facts_h']}</h2>
         <dl>{facts}</dl>
         <a class="btn btn-primary btn-block" href="{x['url']}">{icon('rocket')}{t['play']}</a>
-        <a class="btn btn-ghost btn-block" href="{contact}">{icon('mail')}{t['ask']}</a>
+        <a class="btn btn-ghost btn-block" href="{link['privacy']}">{icon('shield')}{t['link_privacy']}</a>
+        <a class="btn btn-ghost btn-block" href="{link['contact']}">{icon('mail')}{t['ask']}</a>
       </section>
     </aside>
   </div>
 </div>'''
+
+
+def build_rocktastic(x):
+    """Podstrony Rocktastic po polsku (/rocktastic/…) i angielsku (/rocktastic/en/…): opis, polityka, kontakt."""
+    for lang, t in ROCKTASTIC.items():
+        alternates = lambda key: [('pl', ROCKTASTIC['pl']['pages'][key]), ('en', ROCKTASTIC['en']['pages'][key]),
+                                  ('x-default', ROCKTASTIC['pl']['pages'][key])]
+        depth = lambda key: t['pages'][key].count('/')
+        a = t['anchors']
+
+        # opis
+        about = ''.join(f'<p>{para}</p>' for para in t['about'])
+        feats = ''.join(f'<div class="feature"><h3>{icon(i)}{h}</h3><p>{d}</p></div>' for i, h, d in t['features'])
+        how = ''.join(f'<li>{item}</li>' for item in t['how'])
+        stack = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in t['stack'])
+        tags = ''.join(f'<li>{tag}</li>' for tag in t['all_tags'])
+        inner = f'''<div id="{a[0]}" class="anchor">{rocktastic_showcase(t, '../' * depth('about'))}</div>
+      <div class="prose" style="margin-top:28px"><h2>{t['about_h']}</h2>{about}</div>
+      <div class="features">{feats}</div>
+      <div class="prose anchor" id="{a[1]}" style="margin-top:36px"><h2>{t['how_h']}</h2><ul>{how}</ul></div>
+      <section class="anchor" id="{a[2]}" style="margin-top:36px">
+        <div class="prose"><h2>{t['stack_h']}</h2></div>
+        <dl class="stack">{stack}</dl>
+        <ul class="tags" style="margin-top:16px">{tags}</ul>
+      </section>'''
         desc = x['short'] if lang == 'pl' else ROCKTASTIC_SHORT_EN
-        page(t['path'], t['title'], desc, body, depth, lang=lang,
-             alternates=[('pl', 'rocktastic/'), ('en', 'rocktastic/en/'), ('x-default', 'rocktastic/')])
+        page(t['pages']['about'] + 'index.html', t['title'], desc, rocktastic_shell(x, lang, 'about', inner),
+             depth('about'), lang=lang, alternates=alternates('about'))
+
+        # polityka prywatności
+        policy = markdown((ROOT / 'content' / t['policy_file']).read_text(encoding='utf-8'))
+        page(t['pages']['privacy'] + 'index.html', t['policy_title'], t['policy_desc'],
+             rocktastic_shell(x, lang, 'privacy', f'<article class="prose doc">{policy}</article>'),
+             depth('privacy'), lang=lang, alternates=alternates('privacy'))
+
+        # kontakt / zgłoszenie błędu
+        form = contact_form(x['name'], t['contact_h'], t['contact_intro'], depth('contact'), lang)
+        page(t['pages']['contact'] + 'index.html', t['contact_title'], t['contact_desc'],
+             rocktastic_shell(x, lang, 'contact', form.replace('class="contact"', 'class="contact" style="margin-top:0"')),
+             depth('contact'), lang=lang, alternates=alternates('contact'))
 
 
 def build_privacy():
@@ -713,7 +783,7 @@ def build_404():
 def build_meta():
     urls = ['', 'polityka-prywatnosci/'] + [
         f'{x["slug"]}/{s}' for x in PROJECTS
-        for s in (('', 'polityka-prywatnosci/', 'kontakt/') if x.get('policy', True) else ('', 'en/'))]
+        for s in x.get('pages', ('', 'polityka-prywatnosci/', 'kontakt/'))]
     today = date.today().isoformat()
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
