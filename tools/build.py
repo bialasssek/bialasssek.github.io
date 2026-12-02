@@ -8,6 +8,7 @@ Uruchom z folderu strony:   python3 tools/build.py
   jeśli folder aplikacji leży obok – dzięki temu strona i aplikacja mają ten sam tekst.
 """
 import html
+import json
 import re
 import shutil
 from datetime import date
@@ -17,6 +18,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = 'https://bialasssek.github.io'   # zmień po kupnie domeny, np. https://marcelbialas.dev
 EMAIL = 'marcelbialas.dev@gmail.com'
 GITHUB = 'https://github.com/bialasssek'
+# Google Search Console → Dodaj usługę → Prefiks URL → weryfikacja „Tag HTML”:
+# wklej tu samą wartość content="…" z podanego tagu, potem python3 tools/build.py i push.
+GOOGLE_VERIFICATION = ''
+# Twoje profile – Google łączy je ze stroną (dopisz LinkedIn, Instagram itd.)
+SAME_AS = [GITHUB]
 APP_POLICY = ROOT.parent / 'flutter_aplication_1' / 'assets' / 'legal' / 'polityka_prywatnosci.md'
 
 # ---------------------------------------------------------------- ikony
@@ -328,7 +334,7 @@ def markdown(md):
 
 
 # ---------------------------------------------------------------- szkielet
-def page(path, title, description, body, depth, nav='', absolute=False, lang='pl', alternates=()):
+def page(path, title, description, body, depth, nav='', absolute=False, lang='pl', alternates=(), head_extra=''):
     p = '/' if absolute else '../' * depth
     u = UI[lang]
     canonical = SITE_URL + '/' + path.replace('index.html', '')
@@ -350,7 +356,9 @@ def page(path, title, description, body, depth, nav='', absolute=False, lang='pl
 {alt}<meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{canonical}">
+<meta property="og:site_name" content="Marcel Białas · marcelbialas.dev">
+<meta property="og:locale" content="{"en_US" if lang == "en" else "pl_PL"}">
+{f'<meta name="google-site-verification" content="{GOOGLE_VERIFICATION}">' + chr(10) if GOOGLE_VERIFICATION else ""}{head_extra}<meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#f6f6fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
@@ -468,6 +476,7 @@ def build_index():
   <section id="projekty" aria-labelledby="projekty-h">
     <div class="head">
       <div>
+        <p class="eyebrow mono">Marcel Białas · marcelbialas.dev</p>
         <h1 id="projekty-h">Opublikowane projekty</h1>
         <p class="lead">Aplikacje, które tworzę po godzinach. Każdy projekt ma własną podstronę z opisem, polityką prywatności i formularzem kontaktowym.</p>
       </div>
@@ -478,8 +487,17 @@ def build_index():
   </section>
   {contact_form()}
 </div>'''
-    page('index.html', 'Marcel Białas – projekty i aplikacje',
-         'Aplikacje Marcela Białasa: opisy projektów, polityki prywatności i kontakt.', body, 0, 'projects')
+    person = {'@type': 'Person', '@id': f'{SITE_URL}/#marcel', 'name': 'Marcel Białas',
+              'alternateName': ['Marcel Bialas', 'marcelbialas.dev'], 'url': f'{SITE_URL}/',
+              'email': f'mailto:{EMAIL}', 'sameAs': SAME_AS}
+    site = {'@type': 'WebSite', '@id': f'{SITE_URL}/#site', 'name': 'Marcel Białas',
+            'alternateName': ['Marcel Bialas', 'marcelbialas.dev', 'Marcel Białas dev'], 'url': f'{SITE_URL}/',
+            'inLanguage': 'pl', 'publisher': {'@id': f'{SITE_URL}/#marcel'}}
+    ld = json.dumps({'@context': 'https://schema.org', '@graph': [person, site]}, ensure_ascii=False)
+    names = ', '.join(x['name'] for x in PROJECTS)
+    page('index.html', 'Marcel Białas – projekty i aplikacje (marcelbialas.dev)',
+         f'Marcel Białas (marcelbialas.dev) – moje aplikacje i projekty: {names}. Opisy, polityki prywatności i kontakt.',
+         body, 0, 'projects', head_extra=f'<script type="application/ld+json">{ld}</script>\n')
 
 
 def project_shell(x, tab, inner, depth):
