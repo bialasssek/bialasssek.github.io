@@ -98,7 +98,6 @@ PROJECTS = [
                  'wybór, tym więcej paliwa.',
         'tags': ['Next.js', 'TypeScript', 'Supabase', 'MapLibre GL', 'Claude'],
         'url': 'https://odlot-rocktastic.vercel.app',
-        'repo': 'https://github.com/bialasssek/odlot_rocktastic',
         'policy': False,
     },
 ]
@@ -116,7 +115,6 @@ ROCKTASTIC = {
         'daily': 'Nowe pytania codziennie',
         'updated': 'Aktualizacja: 2.12.2026',
         'play': 'Zagraj teraz',
-        'code': 'Kod źródłowy',
         'tabs': [('Opis projektu', 'opis'), ('Jak to działa', 'jak-to-dziala'), ('Technologie', 'technologie')],
         'about_h': 'O grze',
         'about': [
@@ -172,7 +170,6 @@ ROCKTASTIC = {
                      'MapLibre GL', 'Web Audio API', 'i18n', 'pipeline AI', 'game design'],
         'links_h': 'Linki do projektu',
         'link_play': 'Zagraj w Rocktastic',
-        'link_repo': 'Kod na GitHubie',
         'link_contact': 'Napisz do mnie',
         'contact_href': 'index.html#kontakt',
         'facts_h': 'Informacje',
@@ -195,7 +192,6 @@ ROCKTASTIC = {
         'daily': 'New questions every day',
         'updated': 'Updated: Dec 2, 2026',
         'play': 'Play now',
-        'code': 'Source code',
         'tabs': [('Overview', 'overview'), ('How it works', 'how-it-works'), ('Built with', 'built-with')],
         'about_h': 'About the game',
         'about': [
@@ -251,7 +247,6 @@ ROCKTASTIC = {
                      'MapLibre GL', 'Web Audio API', 'i18n', 'AI content pipeline', 'game design'],
         'links_h': 'Project links',
         'link_play': 'Play Rocktastic',
-        'link_repo': 'Code on GitHub',
         'link_contact': 'Email me',
         'contact_href': f'mailto:{EMAIL}',
         'facts_h': 'Details',
@@ -631,7 +626,7 @@ def build_rocktastic(x):
       <h1>{x['name']}</h1>
       <p class="lead">{x['short'] if lang == 'pl' else ROCKTASTIC_SHORT_EN}</p>
     </div>
-    <div class="actions"><a class="btn btn-primary" href="{x['url']}">{icon('rocket')}{t['play']}</a><a class="btn btn-ghost" href="{x['repo']}">{icon('github')}{t['code']}</a></div>
+    <div class="actions"><a class="btn btn-primary" href="{x['url']}">{icon('rocket')}{t['play']}</a></div>
   </header>
   <div class="layout">
     <div>
@@ -651,7 +646,6 @@ def build_rocktastic(x):
         <h2>{t['links_h']}</h2>
         <ul class="links">
           <li><a href="{x['url']}">{icon('rocket')}<span>{t['link_play']}</span>{ext}</a></li>
-          <li><a href="{x['repo']}">{icon('github')}<span>{t['link_repo']}</span>{ext}</a></li>
           <li><a href="{contact}">{icon('mail')}<span>{t['link_contact']}</span></a></li>
         </ul>
       </section>
