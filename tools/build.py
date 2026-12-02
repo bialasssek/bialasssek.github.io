@@ -361,7 +361,10 @@ def page(path, title, description, body, depth, nav='', absolute=False, lang='pl
 {f'<meta name="google-site-verification" content="{GOOGLE_VERIFICATION}">' + chr(10) if GOOGLE_VERIFICATION else ""}{head_extra}<meta property="og:url" content="{canonical}">
 <meta name="theme-color" content="#f6f6fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{p}favicon.ico" sizes="48x48">
+<link rel="icon" href="{p}assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{p}assets/apple-touch-icon.png">
 <script>try{{var t=localStorage.getItem('theme')}}catch(e){{}}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
 <link rel="preload" href="{p}assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}assets/style.css">
