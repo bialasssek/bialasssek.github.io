@@ -22,13 +22,14 @@ GITHUB = 'https://github.com/bialasssek'
 # wklej tu samą wartość content="…" z podanego tagu, potem python3 tools/build.py i push.
 GOOGLE_VERIFICATION = 'wufdf_UZYuAIcdJoUpOuRuRx1O-GHu9gUXbhOLMCvv8'
 # Twoje profile – Google łączy je ze stroną (dopisz LinkedIn, Instagram itd.)
-SAME_AS = [GITHUB]
+SAME_AS = [GITHUB, 'https://marcelbialasdev.itch.io']
 APP_POLICY = ROOT.parent / 'flutter_aplication_1' / 'assets' / 'legal' / 'polityka_prywatnosci.md'
 
 # ---------------------------------------------------------------- ikony
 ICONS = {
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'back': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    'gamepad': '<path d="M7 8h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 15h-5l-1.1 1.8A3 3 0 0 1 3 15v-3a4 4 0 0 1 4-4zM8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="12" r=".8"/><circle cx="17.5" cy="13.5" r=".8"/>',
     'ext': '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -66,14 +67,14 @@ PROJECTS = [
         'name': 'KILO',
         'icon': 'assets/kilo-icon.png',
         'platform': 'iPhone · v1.0.0',
-        'status': ('Wkrótce w App Store', 'warn'),
+        'status': ('Dostępne w App Store', 'ok'),
         'updated': '1.12.2026',
         'short': 'Polski dziennik treningu siłowego z planem dopasowanym do Ciebie i automatyczną '
                  'progresją. Działa w 100% offline, bez konta i bez reklam.',
         'lead': 'Aplikacja do treningu siłowego po polsku: układa plan, podpowiada ciężar na każdą '
                 'serię i pilnuje progresji – a wszystkie dane zostają na Twoim telefonie.',
         'tags': ['Flutter', 'SwiftUI', 'WidgetKit', 'Live Activities'],
-        'app_store': '',   # link do App Store po publikacji
+        'app_store': 'https://apps.apple.com/pl/app/kilo-dziennik-si%C5%82owni/id6841328548',
         'facts': [('Wersja', '1.0.0'), ('Platforma', 'iPhone, iOS 15+'), ('Język', 'polski'),
                   ('Cena', 'darmowa'), ('Licencja', 'Proprietary')],
         'about': [
@@ -97,13 +98,15 @@ PROJECTS = [
         'slug': 'rocktastic',
         'name': 'Rocktastic',
         'icon': 'assets/rocktastic-icon.png',
-        'platform': 'Web · iOS wkrótce',
+        'platform': 'Web · iPhone',
         'status': ('Online', 'ok'),
         'short': 'Codzienna gra geograficzna: leć rakietą z Księżyca na Ziemię, odpowiadając na 6 pytań '
                  'na globusie bez nazw. Każde pytanie ma wiele poprawnych krajów – im rzadszy poprawny '
                  'wybór, tym więcej paliwa.',
         'tags': ['Next.js', 'TypeScript', 'Supabase', 'MapLibre GL', 'Claude'],
         'url': 'https://rocktastic.vercel.app',
+        'app_store': 'https://apps.apple.com/pl/app/rocktastic/id6842090012',
+        'itch': 'https://marcelbialasdev.itch.io/rocktastic',
         'pages': ('', 'polityka-prywatnosci/', 'kontakt/', 'en/', 'en/privacy/', 'en/contact/'),
     },
 ]
@@ -118,9 +121,11 @@ ROCKTASTIC = {
         'title': 'Rocktastic – codzienna gra geograficzna – Marcel Białas',
         'platform': 'Web · gra przeglądarkowa',
         'status': 'Online',
-        'ios_pill': 'iOS wkrótce',
+        'store_pill': 'W App Store',
+        'app_store': 'App Store',
+        'link_itch': 'Rocktastic na itch.io',
         'daily': 'Nowe pytania codziennie',
-        'updated': 'Aktualizacja: 2.12.2026',
+        'updated': 'Aktualizacja: 3.12.2026',
         'play': 'Zagraj teraz',
         'pages': {'about': 'rocktastic/', 'privacy': 'rocktastic/polityka-prywatnosci/',
                   'contact': 'rocktastic/kontakt/'},
@@ -154,9 +159,9 @@ ROCKTASTIC = {
             'z bazy TriviaQA, z motywu każdej tworzy nowe pytanie z zestawem krajów (po polsku i angielsku) '
             'i układa odpowiedzi od oczywistych do zaskakujących. Skrypt walidujący sprawdza każde pytanie '
             'przed publikacją.',
-            'Wkrótce Rocktastic trafi też na iPhone’a. Wersja na iOS będzie tak samo dopracowana jak wersja '
-            'webowa: te same codzienne misje, edycje Świat i Europa, teleskopy, Pamiętnik Astronauty '
-            'i pojedynki na żywo – zaproszenia do pojedynków również będą działać.',
+            'Rocktastic jest też dostępny na iPhone’a w App Store oraz na itch.io. Wersja na iOS jest tak samo '
+            'dopracowana jak wersja webowa: te same codzienne misje, edycje Świat i Europa, teleskopy, '
+            'Pamiętnik Astronauty i pojedynki na żywo – zaproszenia do pojedynków też działają.',
         ],
         'features': [
             ('rocket', 'Codzienna misja', '6 pytań, każde z wieloma poprawnymi krajami. Punktacja za rzadkość w 5 poziomach, liczona na żywo z odpowiedzi wszystkich graczy.'),
@@ -167,7 +172,7 @@ ROCKTASTIC = {
             ('lang', 'Dwa języki', 'Polski i angielski, z przełącznikiem języka i przetłumaczonymi nazwami na mapie.'),
             ('sound', 'Dźwięk z kodu', 'Delikatne dźwięki syntezowane przez Web Audio API, bez plików audio.'),
             ('spark', 'Pytania od AI', 'Zaplanowany agent Claude + wskazówki z TriviaQA + automatyczna walidacja.'),
-            ('apple', 'Wkrótce na iOS', 'Aplikacja na iPhone’a tak samo dobra jak wersja webowa, z działającymi zaproszeniami do pojedynków.'),
+            ('apple', 'Na iPhonie', 'Aplikacja w App Store, tak samo dobra jak wersja webowa, z działającymi zaproszeniami do pojedynków.'),
         ],
         'how_h': 'Jak to działa',
         'how': [
@@ -196,7 +201,7 @@ ROCKTASTIC = {
         'link_play': 'Zagraj w Rocktastic',
         'link_contact': 'Zgłoś błąd lub pomysł',
         'facts_h': 'Informacje',
-        'facts': [('Status', 'online'), ('Platforma', 'przeglądarka, iOS (wkrótce)'), ('Edycje', 'Świat, Europa'),
+        'facts': [('Status', 'online'), ('Platforma', 'przeglądarka, iPhone, itch.io'), ('Edycje', 'Świat, Europa'),
                   ('Języki', 'polski, angielski'), ('Cena', 'darmowa'), ('Pierwotna nazwa', 'Odlot')],
         'ask': 'Zadaj pytanie',
         'showcase_label': 'Rocktastic: przykładowe pytanie i poziomy rzadkości odpowiedzi',
@@ -212,9 +217,11 @@ ROCKTASTIC = {
         'title': 'Rocktastic – a daily geography game – Marcel Białas',
         'platform': 'Web · browser game',
         'status': 'Live',
-        'ios_pill': 'iOS coming soon',
+        'store_pill': 'On the App Store',
+        'app_store': 'App Store',
+        'link_itch': 'Rocktastic on itch.io',
         'daily': 'New questions every day',
-        'updated': 'Updated: Dec 2, 2026',
+        'updated': 'Updated: Dec 3, 2026',
         'play': 'Play now',
         'pages': {'about': 'rocktastic/en/', 'privacy': 'rocktastic/en/privacy/',
                   'contact': 'rocktastic/en/contact/'},
@@ -248,9 +255,9 @@ ROCKTASTIC = {
             'trivia clues from the TriviaQA dataset, turns each clue’s theme into a new country-set question in '
             'English and Polish, and orders the answers from obvious to obscure. A validation script then '
             'checks every question before it’s published.',
-            'Rocktastic is coming to iPhone soon. The iOS version will be just as polished as the web version: '
-            'the same daily missions, World and Europe editions, telescopes, Astronaut’s Log and live duels – '
-            'and duel invites will work there too.',
+            'Rocktastic is also on iPhone, on the App Store, and on itch.io. The iOS version is just as polished '
+            'as the web version: the same daily missions, World and Europe editions, telescopes, Astronaut’s Log '
+            'and live duels – and duel invites work there too.',
         ],
         'features': [
             ('rocket', 'Daily mission', '6 questions with many correct countries each. Rarity-based scoring in 5 tiers, live from all players.'),
@@ -261,7 +268,7 @@ ROCKTASTIC = {
             ('lang', 'Two languages', 'English and Polish, with a language switch and localized map labels.'),
             ('sound', 'Synthesized sound', 'Soft sound design built with the Web Audio API, no audio files.'),
             ('spark', 'AI question pipeline', 'Scheduled Claude agent + TriviaQA seeds + automatic validation.'),
-            ('apple', 'Coming to iOS', 'An iPhone app as good as the web version, with working duel invites.'),
+            ('apple', 'On iPhone', 'An App Store app as good as the web version, with working duel invites.'),
         ],
         'how_h': 'How it works',
         'how': [
@@ -290,7 +297,7 @@ ROCKTASTIC = {
         'link_play': 'Play Rocktastic',
         'link_contact': 'Report a bug or idea',
         'facts_h': 'Details',
-        'facts': [('Status', 'live'), ('Platform', 'web browser, iOS (coming soon)'), ('Editions', 'World, Europe'),
+        'facts': [('Status', 'live'), ('Platform', 'web browser, iPhone, itch.io'), ('Editions', 'World, Europe'),
                   ('Languages', 'English, Polish'), ('Price', 'free'), ('Original name', 'Odlot')],
         'ask': 'Ask a question',
         'showcase_label': 'Rocktastic: an example question and answer rarity tiers',
@@ -504,6 +511,8 @@ def project_card(x):
     tags = ''.join(f'<li>{t}</li>' for t in x['tags'])
     second = (f'<a class="link quiet" href="{x["url"]}">Zagraj {icon("ext")}</a>' if x.get('url') else
               f'<a class="link quiet" href="{x["slug"]}/polityka-prywatnosci/">Polityka prywatności</a>')
+    store = (f'<a class="link quiet" href="{x["app_store"]}">App Store {icon("ext")}</a>'
+             if x.get('app_store') else '')
     return f'''<article class="card">
   <div>
     <div class="card-top">
@@ -516,7 +525,7 @@ def project_card(x):
   <ul class="tags">{tags}</ul>
   <div class="card-foot">
     <a class="link" href="{x['slug']}/">Podstrona projektu {icon('arrow')}</a>
-    {second}
+    {second}{store}
   </div>
 </article>'''
 
@@ -692,11 +701,11 @@ def rocktastic_shell(x, lang, tab, inner):
     <span class="lang" role="group" aria-label="Język / Language">{switch}</span></nav>
   <header class="hero">
     <div>
-      <div class="meta"><span class="pill mono">{t['platform']}</span><span class="pill ok">{t['status']}</span><span class="pill warn">{t['ios_pill']}</span><span class="mono muted">{t['daily']}</span></div>
+      <div class="meta"><span class="pill mono">{t['platform']}</span><span class="pill ok">{t['status']}</span><span class="pill ok">{t['store_pill']}</span><span class="mono muted">{t['daily']}</span></div>
       <h1>{x['name']}</h1>
       <p class="lead">{x['short'] if lang == 'pl' else ROCKTASTIC_SHORT_EN}</p>
     </div>
-    <div class="actions"><a class="btn btn-primary" href="{x['url']}">{icon('rocket')}{t['play']}</a><a class="btn btn-ghost" href="{link['contact']}">{icon('mail')}{t['contact_btn']}</a></div>
+    <div class="actions"><a class="btn btn-primary" href="{x['url']}">{icon('rocket')}{t['play']}</a><a class="btn btn-ghost" href="{x['app_store']}">{icon('apple')}{t['app_store']}</a><a class="btn btn-ghost" href="{link['contact']}">{icon('mail')}{t['contact_btn']}</a></div>
   </header>
   <div class="layout">
     <div>
@@ -708,6 +717,8 @@ def rocktastic_shell(x, lang, tab, inner):
         <h2>{t['links_h']}</h2>
         <ul class="links">
           <li><a href="{x['url']}">{icon('rocket')}<span>{t['link_play']}</span>{ext}</a></li>
+          <li><a href="{x['app_store']}">{icon('apple')}<span>{t['app_store']}</span>{ext}</a></li>
+          <li><a href="{x['itch']}">{icon('gamepad')}<span>{t['link_itch']}</span>{ext}</a></li>
           <li><a href="{link['privacy']}">{icon('shield')}<span>{t['link_privacy']}</span></a></li>
           <li><a href="{link['contact']}">{icon('mail')}<span>{t['link_contact']}</span></a></li>
         </ul>
